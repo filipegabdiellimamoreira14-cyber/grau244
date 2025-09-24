@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graaau 244 - A Máquina das Ruas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700;900&display=swap');
+        
+        :root {
+            --primary: #ff2d00;
+            --secondary: #000000;
+            --accent: #ffcc00;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #111;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .title-font {
+            font-family: 'Bebas Neue', cursive;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+        }
+        
+        .bike-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .bike-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(255, 45, 0, 0.3);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 45, 0, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 45, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 45, 0, 0);
+            }
+        }
+        
+        .engine-sound {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        
+        .spec-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 45, 0, 0.3);
+        }
+        
+        .btn-outline {
+            border: 2px solid var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 45, 0, 0.3);
+        }
+        
+        .floating-bike {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Engine Sound Toggle -->
+    <div class="engine-sound">
+        <button id="soundToggle" class="bg-black p-3 rounded-full border-2 border-red-600 hover:bg-red-600 transition">
+            <i class="fas fa-volume-up text-white text-xl"></i>
+        </button>
+        <audio id="engineAudio" loop>
+            <source src="https://www.soundjay.com/mechanical/sounds/motorcycle-01.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black bg-opacity-90 py-4 px-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <span class="title-font text-3xl text-red-600 mr-2">GRAAAU</span>
+                <span class="title-font text-3xl text-white">244</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-white hover:text-red-600">Home</a>
+                <a href="#models" class="nav-link text-white hover:text-red-600">Modelos</a>
+                <a href="#specs" class="nav-link text-white hover:text-red-600">Especificações</a>
+                <a href="#gallery" class="nav-link text-white hover:text-red-600">Galeria</a>
+                <a href="#contact" class="nav-link text-white hover:text-red-600">Contato</a>
+            </div>
+            
+            <button class="md:hidden text-white">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero flex items-center justify-center text-center relative">
+        <div class="container mx-auto px-4">
+            <h1 class="title-font text-6xl md:text-8xl mb-4 text-red-600">GRAAAU 244</h1>
+            <h2 class="text-2xl md:text-4xl font-bold mb-8">A MÁQUINA DAS RUAS</h2>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto mb-10">Potência bruta, design agressivo e performance incomparável. Domine o asfalto com a nova geração de motos esportivas.</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="btn-primary py-3 px-8 rounded-full font-bold text-lg">COMPRE AGORA</button>
+                <button class="btn-outline py-3 px-8 rounded-full font-bold text-lg">TEST DRIVE</button>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <i class="fas fa-chevron-down text-2xl text-white"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Models Section -->
+    <section id="models" class="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="container mx-auto px-4">
+            <h2 class="title-font text-5xl text-center mb-4 text-red-600">MODELOS</h2>
+            <p class="text-center text-gray-400 max-w-2xl mx-auto mb-16">Escolha a máquina que combina com o seu estilo de pilotagem</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Model 1 -->
+                <div class="bike-card bg-gray-800 rounded-lg overflow-hidden p-6">
+                    <div class="floating-bike mb-6">
+                        <img src="https://images.unsplash.com/photo-1580310614655-94b6a92e1bb3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Graaau 244 R" class="w-full h-48 object-cover rounded">
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">GRAAAU 244 R</h3>
+                    <p class="text-gray-400 mb-4">A versão esportiva pura, para quem busca performance extrema.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-red-600 font-bold">244 HP</span>
+                        <span class="text-yellow-400">★ ★ ★ ★ ★</span>
+                    </div>
+                    <div class="text-3xl font-bold mb-6">R$ 44.999</div>
+                    <button class="btn-primary w-full py-3 rounded-lg font-bold">DETALHES</button>
+                </div>
+                
+                <!-- Model 2 (Featured) -->
+                <div class="bike-card bg-gray-800 rounded-lg overflow-hidden p-6 border-2 border-red-600 transform scale-105">
+                    <div class="absolute top-0 right-0 bg-red-600 text-white px-4 py-1 font-bold">MAIS VENDIDA</div>
+                    <div class="floating-bike mb-6">
+                        <img src="https://images.unsplash.com/photo-1558980394-4c7c9299fe96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Graaau 244 S" class="w-full h-48 object-cover rounded">
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">GRAAAU 244 S</h3>
+                    <p class="text-gray-400 mb-4">O equilíbrio perfeito entre performance e conforto no dia a dia.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-red-600 font-bold">224 HP</span>
+                        <span class="text-yellow-400">★ ★ ★ ★ ★</span>
+                    </div>
+                    <div class="text-3xl font-bold mb-6">R$ 39.999</div>
+                    <button class="btn-primary w-full py-3 rounded-lg font-bold pulse">COMPRE AGORA</button>
+                </div>
+                
+                <!-- Model 3 -->
+                <div class="bike-card bg-gray-800 rounded-lg overflow-hidden p-6">
+                    <div class="floating-bike mb-6">
+                        <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Graaau 244 X" class="w-full h-48 object-cover rounded">
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">GRAAAU 244 X</h3>
+                    <p class="text-gray-400 mb-4">Versão touring com maior autonomia e conforto para viagens.</p>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-red-600 font-bold">204 HP</span>
+                        <span class="text-yellow-400">★ ★ ★ ★ ☆</span>
+                    </div>
+                    <div class="text-3xl font-bold mb-6">R$ 42.999</div>
+                    <button class="btn-primary w-full py-3 rounded-lg font-bold">DETALHES</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specs Section -->
+    <section id="specs" class="py-20 bg-black">
+        <div class="container mx-auto px-4">
+            <h2 class="title-font text-5xl text-center mb-4 text-red-600">ESPECIFICAÇÕES</h2>
+            <p class="text-center text-gray-400 max-w-2xl mx-auto mb-16">Tecnologia de ponta para dominar qualquer terreno</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Spec 1 -->
+                <div class="text-center p-6 bg-gray-900 rounded-lg">
+                    <div class="spec-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">VELOCIDADE MÁXIMA</h3>
+                    <p class="text-gray-400">280 km/h</p>
+                </div>
+                
+                <!-- Spec 2 -->
+                <div class="text-center p-6 bg-gray-900 rounded-lg">
+                    <div class="spec-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">POTÊNCIA</h3>
+                    <p class="text-gray-400">244 HP @ 13,000 RPM</p>
+                </div>
+                
+                <!-- Spec 3 -->
+                <div class="text-center p-6 bg-gray-900 rounded-lg">
+                    <div class="spec-icon">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">PESO</h3>
+                    <p class="text-gray-400">187 kg</p>
+                </div>
+                
+                <!-- Spec 4 -->
+                <div class="text-center p-6 bg-gray-900 rounded-lg">
+                    <div class="spec-icon">
+                        <i class="fas fa-gas-pump"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">CONSUMO</h3>
+                    <p class="text-gray-400">18 km/l (cidade)</p>
+                </div>
+                
+                <!-- Spec 5 -->
+                <div class="text-center p-6 bg-gray-900 rounded-lg">
+                    <div class="spec-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">TRANSMISSÃO</h3>
+                    <p class="text-gray-400">6 velocidades</p>
+                </div>
+                
+                <!-- Spec 6 -->
+                <div class="text-center p-6 bg-gray-900 rounded-lg">
+                    <div class="spec-icon">
+                        <i class="fas fa-oil-can"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">MOTOR</h3>
+                    <p class="text-gray-400">4 tempos, 4 cilindros</p>
+                </div>
+                
+                <!-- Spec 7 -->
+                <div class="text-center p-6 bg-gray-900 rounded-lg">
+                    <div class="spec-icon">
+                        <i class="fas fa-tire"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">PNEUS</h3>
+                    <p class="text-gray-400">Dianteiro 120/70, traseiro 190/55</p>
+                </div>
+                
+                <!-- Spec 8 -->
+                <div class="text-center p-6 bg-gray-900 rounded-lg">
+                    <div class="spec-icon">
+                        <i class="fas fa-braille"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">FREIOS</h3>
+                    <p class="text-gray-400">ABS duplo disco</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-gradient-to-b from-gray-900 to-black">
+        <div class="container mx-auto px-4">
+            <h2 class="title-font text-5xl text-center mb-4 text-red-600">GALERIA</h2>
+            <p class="text-center text-gray-400 max-w-2xl mx-auto mb-16">Veja a Graaau 244 em ação</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Graaau 244 Gallery 1" class="w-full h-64 object-cover hover:scale-110 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Graaau 244 Gallery 2" class="w-full h-64 object-cover hover:scale-110 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1580310614655-94b6a92e1bb3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Graaau 244 Gallery 3" class="w-full h-64 object-cover hover:scale-110 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Graaau 244 Gallery 4" class="w-full h-64 object-cover hover:scale-110 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Graaau 244 Gallery 5" class="w-full h-64 object-cover hover:scale-110 transition duration-500">
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://images.unsplash.com/photo-1558980394-4c7c9299fe96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Graaau 244 Gallery 6" class="w-full h-64 object-cover hover:scale-110 transition duration-500">
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="btn-outline py-3 px-8 rounded-full font-bold text-lg">VER MAIS FOTOS</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-black">
+        <div class="container mx-auto px-4">
+            <h2 class="title-font text-5xl text-center mb-4 text-red-600">DEPOIMENTOS</h2>
+            <p class="text-center text-gray-400 max-w-2xl mx-auto mb-16">O que os pilotos estão dizendo</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-900 p-8 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            ★ ★ ★ ★ ★
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">"A Graaau 244 R é simplesmente incrível. A potência e a resposta do motor são de outro mundo. Nunca pilotei nada parecido!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-700 mr-4 overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Carlos Silva" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Carlos Silva</h4>
+                            <p class="text-gray-500 text-sm">Piloto profissional</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-900 p-8 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            ★ ★ ★ ★ ★
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">"Comprei a versão S para o dia a dia e não poderia estar mais feliz. Confortável quando preciso e selvagem quando quero!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-700 mr-4 overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Ana Oliveira" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Ana Oliveira</h4>
+                            <p class="text-gray-500 text-sm">Médica</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-gray-900 p-8 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-yellow-400 mr-2">
+                            ★ ★ ★ ★ ☆
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">"Fiz uma viagem de 2000km com a X e foi perfeita. Potência para ultrapassagens e conforto para longas distâncias."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-700 mr-4 overflow-hidden">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Ricardo Santos" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Ricardo Santos</h4>
+                            <p class="text-gray-500 text-sm">Viajante</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-b from-black to-red-900">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-gray-900 rounded-xl overflow-hidden shadow-2xl">
+                <div class="md:flex">
+                    <div class="md:w-1/2 bg-red-600 p-12 flex items-center">
+                        <div>
+                            <h2 class="title-font text-4xl mb-6">AGENDE SEU TEST DRIVE</h2>
+                            <p class="mb-6">Venha sentir a potência da Graaau 244 pessoalmente em uma de nossas concessionárias.</p>
+                            <div class="mb-6">
+                                <h3 class="font-bold text-xl mb-2">CONCESSIONÁRIAS</h3>
+                                <p>São Paulo • Rio de Janeiro • Belo Horizonte • Curitiba • Porto Alegre</p>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl mb-2">CONTATO</h3>
+                                <p><i class="fas fa-phone mr-2"></i> (11) 2444-2444</p>
+                                <p><i class="fas fa-envelope mr-2"></i> contato@graaau244.com.br</p
+</html>
